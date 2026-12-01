@@ -1,5 +1,6 @@
 // src/validator
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "loader.h"
@@ -63,6 +64,8 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
     current_code.amount_of_lines = 0;
     unsigned int len_of_line_buffer[BUFFER_SIZE]; // Buffer to keep the length of each line
     unsigned int pos_buffer[BUFFER_SIZE]; // Buffer to keep the position of each line
+    bool start_counting = FALSE; // Tracks whether to start counting
+    uint8_t buffer_tracker = 0; // tracks where in the buffer the next input will be
 
     while(TRUE){
         current_char = fgetc(bf_ptr);
