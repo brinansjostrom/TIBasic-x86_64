@@ -63,8 +63,7 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
     size_t file_pos = 0; // Keeps track of file postion
     current_code.amount_of_lines = 0;
     unsigned int len_of_line_buffer[BUFFER_SIZE]; // Buffer to keep the length of each line
-    unsigned int pos_buffer[BUFFER_SIZE]; // Buffer to keep the position of each line
-    bool start_counting = FALSE; // Tracks whether to start counting
+    size_t pos_buffer[BUFFER_SIZE]; // Buffer to keep the position of each line
     uint8_t buffer_tracker = 0; // tracks where in the buffer the next input will be
 
     while(TRUE){
@@ -82,8 +81,12 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
             }
         }
         if((previous_char == '\n' || file_pos == 0) && (current_char != '\n' && current_char != EOF)){ // Checking if the current character is the start of a new line
-            pos_buffer[current_code.amount_of_lines] = file_pos;
+            pos_buffer[buffer_tracker] = file_pos;
             current_code.amount_of_lines++;
+        }
+        if((current_char == '\n' || current_char == EOF) && (previous_char != '\n' && previous_char != EOF)){ // Checks if its the end of the lines of code
+            len_of_line_buffer[buffer_tracker] = file_pos - pos_buffer[buffer_tracker];
+            buffer_tracker++;
         }
         current_code.lines_of_code[file_pos] = current_char;
         file_pos++;
@@ -103,6 +106,10 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
     return;
 }
 
+void load_buffers(unsigned int* len_of_line_buffer, size_t* pos_buffer, struct basic_code* code_to_load, unsigned int load_cycle){
+
+    return;
+}
 
 void free_basic_code(struct basic_code *code_to_free){
 
