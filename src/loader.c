@@ -107,6 +107,11 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
 }
 
 void load_buffers(unsigned int* len_of_line_buffer, size_t* pos_buffer, struct basic_code* code_to_load, unsigned int load_cycle){
+    unsigned int starting_index = load_cycle * BUFFER_SIZE; // This tells the function where to start loading the buffer.
+    for(unsigned int buffer_index = 0; buffer_index < BUFFER_SIZE; buffer_index++){
+        code_to_load->len_of_line[starting_index + buffer_index] = len_of_line_buffer[buffer_index];
+        code_to_load->pos[starting_index + buffer_index] = pos_buffer[buffer_index];
+    }
 
     return;
 }
