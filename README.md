@@ -3,6 +3,6 @@ When I was a teenager, I enjoyed to program on my TI-84. I remember programming 
 
 ## Next Issues
 - [x] Free up the structure for struct basic_code, primarily for current code in src/validator.c
-- [ ] Insert the lines of code into the struct basic_code current_code.lines_of_code.
+- [x] Insert the lines of code into the struct basic_code current_code.lines_of_code.
 - [ ] Build the build_parse() function into main.c main() function
 - [ ] Perform Lexical Analysis
