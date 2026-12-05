@@ -24,5 +24,16 @@ void load_file(char*, struct basic_code*);
 
 // Frees the basic_code struct
 void free_basic_code(struct basic_code*);
+// basic_code to be freed
+
+
+// Function loads buffers into allocated space
+void load_buffers(size_t len_of_line_buffer[BUFFER_SIZE], size_t pos_buffer[BUFFER_SIZE], struct basic_code* code_to_load, unsigned int load_cycle, unsigned int amount_of_data);
+// len_of_line_buffer: buffer for the *len_of_line element in the struct basic_code structure
+// pos_buffer: buffer for the *pos element in the struct basic_code structure
+// code_to_load: pointing to the structure we'd like to change
+// load_cycle: how many buffers have been loaded, calculates where to start this buffer
+// amount_of_data: This tells how much data to load. Usually it will be BUFFER_SIZE (256), but at the end it will be the left over lines
+
 
 #endif
