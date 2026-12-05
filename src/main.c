@@ -22,8 +22,6 @@ int main(int argc, char **argv){
     struct basic_code loaded_code;
     load_file(argv[1], &loaded_code);
 
-    printf("%s\n", loaded_code.lines_of_code);
-    printf("%zu\n", loaded_code.amount_of_lines);
     // FREE THE HEAP
     free_basic_code(&loaded_code);
 return 0;

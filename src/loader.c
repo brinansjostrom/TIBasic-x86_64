@@ -1,15 +1,16 @@
-// src/validator
+// src/loader.c
 
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include "loader.h"
 
+
 void load_file(char *file_name, struct basic_code *current_code_ptr){
 
     // Initialize the structure that holds the code that we will be compiling
     struct basic_code current_code; // Holds the code from the file
-
 
     // Open file ptr
     FILE* bf_ptr = fopen(file_name, "r"); // Opens and declares bf_ptr as the file ptr
@@ -61,10 +62,13 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
     int current_char = '\0'; // Keeps track of the character that is just read from the file
     int previous_char = '\0'; // Keeps track of the previous character that was read
     size_t file_pos = 0; // Keeps track of file postion
-    current_code.amount_of_lines = 0;
-    unsigned int len_of_line_buffer[BUFFER_SIZE]; // Buffer to keep the length of each line
+    size_t len_of_line_buffer[BUFFER_SIZE]; // Buffer to keep the length of each line
     size_t pos_buffer[BUFFER_SIZE]; // Buffer to keep the position of each line
-    uint8_t buffer_tracker = 0; // tracks where in the buffer the next input will be
+    unsigned int buffer_tracker = 0; // tracks where in the buffer the next input will be
+    unsigned int cycle_counter = 0; // How many times the buffers have been loaded
+    current_code.amount_of_lines = 0;
+
+
 
     while(TRUE){
         current_char = fgetc(bf_ptr);
@@ -72,6 +76,7 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
             if(file_pos == file_size - 1){
                 printf("\'%s\' loaded.\n", file_name);
                 current_code.lines_of_code[file_pos] = '\0';
+                load_buffers(len_of_line_buffer, pos_buffer, &current_code, cycle_counter, buffer_tracker);
                 break;
             }
             else {
@@ -87,6 +92,10 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
         if((current_char == '\n' || current_char == EOF) && (previous_char != '\n' && previous_char != EOF)){ // Checks if its the end of the lines of code
             len_of_line_buffer[buffer_tracker] = file_pos - pos_buffer[buffer_tracker];
             buffer_tracker++;
+            if(buffer_tracker == (BUFFER_SIZE - 1)){
+                buffer_tracker = 0;
+                load_buffers(len_of_line_buffer, pos_buffer, &current_code, cycle_counter, BUFFER_SIZE);
+            }
         }
         current_code.lines_of_code[file_pos] = current_char;
         file_pos++;
@@ -106,9 +115,23 @@ void load_file(char *file_name, struct basic_code *current_code_ptr){
     return;
 }
 
-void load_buffers(unsigned int* len_of_line_buffer, size_t* pos_buffer, struct basic_code* code_to_load, unsigned int load_cycle){
+void load_buffers(size_t len_of_line_buffer[BUFFER_SIZE], size_t pos_buffer[BUFFER_SIZE], struct basic_code* code_to_load, unsigned int load_cycle, unsigned int amount_of_data){
+
+    if(load_cycle == 0){ // Allocate the correct amount
+        code_to_load->len_of_line = calloc(amount_of_data, sizeof(size_t));
+        code_to_load->pos = calloc(amount_of_data, sizeof(size_t));
+    }
+    else if (load_cycle>=1) { // reallocate for the next buffer
+        code_to_load->len_of_line = realloc(code_to_load->len_of_line,((load_cycle*BUFFER_SIZE)+amount_of_data) * sizeof(size_t));
+        code_to_load->pos = realloc(code_to_load->pos,((load_cycle*BUFFER_SIZE)+amount_of_data) * sizeof(size_t));
+    }
+    else {
+        fprintf(stderr, "Invalid load cycle count\n");
+        exit(1);
+    }
+    // Load buffers
     unsigned int starting_index = load_cycle * BUFFER_SIZE; // This tells the function where to start loading the buffer.
-    for(unsigned int buffer_index = 0; buffer_index < BUFFER_SIZE; buffer_index++){
+    for(unsigned int buffer_index = 0; buffer_index < amount_of_data; buffer_index++){
         code_to_load->len_of_line[starting_index + buffer_index] = len_of_line_buffer[buffer_index];
         code_to_load->pos[starting_index + buffer_index] = pos_buffer[buffer_index];
     }
@@ -117,10 +140,8 @@ void load_buffers(unsigned int* len_of_line_buffer, size_t* pos_buffer, struct b
 }
 
 void free_basic_code(struct basic_code *code_to_free){
-
-
     free(code_to_free->lines_of_code);
-    //free(code_to_free->len_of_line);
-    //free(code_to_free->pos);
+    free(code_to_free->len_of_line);
+    free(code_to_free->pos);
     return;
 }
