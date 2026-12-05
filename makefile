@@ -24,8 +24,6 @@ clean:
 test_loader: loader.o test_loader.o
 	$(CC) loader.o test_loader.o -o tests/test_loader.out
 
-loader.o: src/loader.c
-	$(CC) $(CFLAGS) -o loader.o src/loader.c
 
 test_loader.o: tests/test_loader.c
 	$(CC) $(CFLAGS) -o test_loader.o tests/test_loader.c
