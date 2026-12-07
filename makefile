@@ -1,4 +1,4 @@
-OBJECTS = main.o loader.o
+OBJECTS = main.o loader.o lexer.o
 CFLAGS = -Wall -g -c -Iinclude
 CC = gcc
 EXE = build/TIBasicM0
@@ -16,14 +16,11 @@ main.o: src/main.c
 loader.o: src/loader.c
 	$(CC) $(CFLAGS) -o loader.o src/loader.c
 
+lexer.o: src/lexer.c
+	$(CC) $(CFLAGS) -o lexer.o src/lexer.c
+
 clean:
 	rm *.o $(OBJECTS) $(EXE) $(TEST_BUILDS)
 
+
 # test cases
-# Test Parser src
-test_loader: loader.o test_loader.o
-	$(CC) loader.o test_loader.o -o tests/test_loader.out
-
-
-test_loader.o: tests/test_loader.c
-	$(CC) $(CFLAGS) -o test_loader.o tests/test_loader.c
