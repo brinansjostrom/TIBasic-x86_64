@@ -2,8 +2,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "lexer.h"
-#include "loader.c"
+#include <lexer.h>
+#include <loader.h>
 
 
 
@@ -11,27 +11,44 @@
 // that are tokenized.
 // tokenized_code is a list, each index is a line of code that contains the actual like of code
 // and the actual token list for each line of code plus the indexes of the start of the code
-void tokenize_code(tokenized_code_line* tokenized_code,struct basic_code *code_to_tokenize){
+void tokenize_code(struct tokenized_code_line* tokenized_code,struct basic_code *code_to_tokenize){
 
     // Allocate
-    tokenized_code = calloc(code_to_tokenize->amount_of_lines * sizeof(tokenized_code));
+    tokenized_code = calloc((code_to_tokenize->amount_of_lines), sizeof(tokenized_code));
     if(tokenized_code == NULL){
         fprintf(stderr, "Memory Allocation Error.\n");
         free_basic_code(code_to_tokenize);
         exit(1);
     }
-
+    char *line_ = NULL;
     for(size_t line_number = 0; line_number < code_to_tokenize->amount_of_lines; line_number++){
-
-        tokenize_line()
-
+        return_line(code_to_tokenize, line_number, line_);
     }
     free_basic_code(code_to_tokenize);
-
     return;
 }
 
 void tokenize_line(char *line_of_code, token_type* token_list_ptr){
 
+    return;
+}
+
+// Takes a line and inserts it into the actual_line char*
+void return_line(struct basic_code *code_with_lines, size_t line_number, char *actual_line){
+
+    size_t file_pos = code_with_lines->pos[line_number];
+    size_t len_of_line = code_with_lines->len_of_line[line_number];
+    actual_line = calloc((len_of_line + 1), sizeof(char));
+    if(actual_line == NULL){
+        fprintf(stderr, "Memory allocation error.\n");
+        free_basic_code(code_with_lines);
+        exit(1);
+    }
+    actual_line[len_of_line] = '\0';
+
+    // Loop runs through the specific line and insterts into the actual_line variable
+    for(int i = file_pos; i < (file_pos + len_of_line); i++){
+        actual_line[i-file_pos] = code_with_lines->lines_of_code[i];
+    }
     return;
 }
