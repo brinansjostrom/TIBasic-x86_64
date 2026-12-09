@@ -28,11 +28,23 @@ int main(int argc, char **argv){
     // Load file into memory
     load_file(argv[1], &loaded_code);
 
+    // Allocate memory for tokenized code
+    tokenized_code = calloc(loaded_code.amount_of_lines, sizeof(struct tokenized_code_line));
+    if(tokenized_code == NULL){
+        fprintf(stderr, "Memory allocation error.\n");
+        free_basic_code(&loaded_code);
+        exit(1);
+    }
+
     tokenize_code(tokenized_code, &loaded_code);
+
+
+    for(int i = 0; i < loaded_code.amount_of_lines; i++){
+        printf("%d: %s\n", i+1, tokenized_code[i]._line);
+    }
 
     // FREE THE HEAP
     free_basic_code(&loaded_code);
-
 
 return 0;
 }
