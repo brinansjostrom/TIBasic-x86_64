@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include "loader.h"
+#include <loader.h>
 
 
 void load_file(char *file_name, struct basic_code *current_code_ptr){
@@ -126,7 +126,7 @@ void load_buffers(size_t len_of_line_buffer[BUFFER_SIZE], size_t pos_buffer[BUFF
         code_to_load->pos = realloc(code_to_load->pos,((load_cycle*BUFFER_SIZE)+amount_of_data) * sizeof(size_t));
     }
     else {
-        fprintf(stderr, "Invalid load cycle count\n");
+        fprintf(stderr, "Invalid load cycle count.\n");
         exit(1);
     }
     // Load buffers
@@ -140,8 +140,14 @@ void load_buffers(size_t len_of_line_buffer[BUFFER_SIZE], size_t pos_buffer[BUFF
 }
 
 void free_basic_code(struct basic_code *code_to_free){
+
     free(code_to_free->lines_of_code);
+    code_to_free->lines_of_code = NULL;
+
     free(code_to_free->len_of_line);
+    code_to_free->len_of_line = NULL;
+
     free(code_to_free->pos);
+    code_to_free->pos = NULL;
     return;
 }

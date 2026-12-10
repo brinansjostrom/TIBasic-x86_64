@@ -20,11 +20,10 @@ struct basic_code{
 
 // loads file into the second argument, the first argument is the file name
 // The goal of this function is to load the file into memory
-void load_file(char*, struct basic_code*);
+void load_file(char *file_name, struct basic_code *current_code_ptr);
 
 // Frees the basic_code struct
-void free_basic_code(struct basic_code*);
-// basic_code to be freed
+void free_basic_code(struct basic_code *code_to_free);
 
 
 // Function loads buffers into allocated space
