@@ -24,7 +24,6 @@ void load_file(char *file_name, struct basic_code *current_code_ptr);
 
 // Frees the basic_code struct
 void free_basic_code(struct basic_code *code_to_free);
-// basic_code to be freed
 
 
 // Function loads buffers into allocated space

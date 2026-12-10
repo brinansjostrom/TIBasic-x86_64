@@ -6,7 +6,7 @@
 typedef enum{
     operator_tkn,
     assign_tkn,
-    integer_literal_tkn,
+    int_lit_tkn,
     identifier_tkn,
     keyword_tkn,
     unknown_tkn
@@ -19,9 +19,14 @@ struct tokenized_code_line{
     token_type* _token_list; //Token list for the line of code
 };
 
+struct tokenized_code_meta{
+    struct tokenized_code_line *tokenized_code;
+    size_t amount_of_lines;
+};
+
 void tokenize_code(struct tokenized_code_line* tokenized_code, struct basic_code *code_to_tokenize);
 
-void tokenize_line(char *line_of_code, token_type* token_list_ptr);
+void tokenize_line(struct tokenized_code_line *tokenized_code, size_t amount_of_lines);
 
 void return_line(struct basic_code *code_with_lines, size_t line_number, struct tokenized_code_line* tokenized_code_ptr);
 

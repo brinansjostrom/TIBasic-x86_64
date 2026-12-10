@@ -35,6 +35,8 @@ int main(int argc, char **argv){
         free_basic_code(&loaded_code);
         exit(1);
     }
+    // Set all pointers equal to NULL
+    nullify_tokenized_code(tokenized_code, loaded_code.amount_of_lines);
 
     tokenize_code(tokenized_code, &loaded_code);
 
@@ -45,6 +47,7 @@ int main(int argc, char **argv){
 
     // FREE THE HEAP
     free_basic_code(&loaded_code);
+    free_tokenized_code(tokenized_code, loaded_code.amount_of_lines);
 
 return 0;
 }
